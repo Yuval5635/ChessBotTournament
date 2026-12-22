@@ -14,10 +14,12 @@ public class YuvalBot {
     private int[] bestScore;
     private long startTime;
     private long maxTime;
+    private int maxDepth;
 
-    public YuvalBot(Game game, long maxTime) {
+    public YuvalBot(Game game, long maxTime, int maxDepth) {
         this.game = game;
         this.maxTime = maxTime * 1000;
+        this.maxDepth = maxDepth;
     }
 
     public void turn() {
@@ -29,10 +31,8 @@ public class YuvalBot {
         int beta = Integer.MAX_VALUE;
         bestScore = new int[] { isWhite ? Integer.MIN_VALUE : Integer.MAX_VALUE };
 
-        int depth = 0;
         Move absBestMove = null;
-        while (true) {
-            depth++;
+        for (int depth = 1; depth <= this.maxDepth; depth++) {
             try {
                 for (Move move : this.game.getAllMoves()) {
 
@@ -68,15 +68,15 @@ public class YuvalBot {
                 break;
             }
         }
-        DebugWindow.addLog("Best Move: " + absBestMove + " Score: " + java.util.Arrays.toString(bestScore) + " Depth: "
-                + (depth-1) + " Time: " + ((Utils.now() - this.startTime) / 1000.0) + "s");
+        DebugWindow.addLog("Best Move: " + absBestMove + " Score: " + java.util.Arrays.toString(bestScore) + " Time: "
+                + ((Utils.now() - this.startTime) / 1000.0) + "s");
         if (absBestMove != null) {
             this.game.turn(absBestMove);
         }
     }
 
     public int[] miniMax(int depth, int alpha, int beta) {
-        int[] scores = new int[5];
+        int[] scores = new int[6];
         if (this.game.isFinished()) {
             // DebugWindow.addLog("Game Over! Winner: " + (this.game.isWin() == 1 ? "White"
             // : "Black"));
@@ -92,7 +92,7 @@ public class YuvalBot {
         }
 
         boolean isWhite = this.game.isWhiteTurn();
-        int[] bestScore = new int[5];
+        int[] bestScore = new int[6];
         bestScore[0] = isWhite ? Integer.MIN_VALUE : Integer.MAX_VALUE;
         Move[] moves = this.game.getAllMoves();
         for (Move move : moves) {
@@ -137,7 +137,7 @@ public class YuvalBot {
         int phase = getPhase();
         int[] mgScore = mgScore(phase);
         int[] egScore = egScore(phase);
-        int[] scoreComponents = new int[5];
+        int[] scoreComponents = new int[6];
         for (int i = 0; i < scoreComponents.length; i++) {
             scoreComponents[i] = mgScore[i] + egScore[i];
         }
@@ -183,31 +183,33 @@ public class YuvalBot {
     private int getPieceValue(int square) {
         if (!(this.game.getBoard().getSquare(square) instanceof chess.pieces.Piece))
             return 0;
-        Piece piece = (Piece) this.game.getBoard().getSquare(square);
-        int color = piece.getColor().getValue();
-        if (piece instanceof chess.pieces.Pawn)
-            return 110 * color;
-        if (piece instanceof chess.pieces.Knight)
-            return 352 * color;
-        if (piece instanceof chess.pieces.Bishop)
-            return 363 * color;
-        if (piece instanceof chess.pieces.Rook)
-            return 550 * color;
-        if (piece instanceof chess.pieces.Queen)
-            return 990 * color;
-        if (piece instanceof chess.pieces.King)
+        int color = this.game.getBoard().getSquare(square).getColor().getValue();
+        if (this.game.getBoard().isPawn(square))
+            return 100 * color;
+        if (this.game.getBoard().isKnight(square))
+            return 320 * color;
+        if (this.game.getBoard().isBishop(square))
+            return 330 * color;
+        if (this.game.getBoard().isRook(square))
+            return 500 * color;
+        if (this.game.getBoard().isQueen(square))
+            return 900 * color;
+        if (this.game.getBoard().isKing(square))
             return 100000 * color; // Arbitrary high value for the king
         return 0;
     }
 
-    private int getPiecePhaseValue(Object piece) {
-        if (piece instanceof chess.pieces.Knight)
+    private int getPiecePhaseValue(Object square) {
+        if (!(square instanceof chess.pieces.Piece))
+            return 0;
+        Piece piece = (Piece) square;
+        if (this.game.getBoard().isKnight(piece))
             return 1;
-        if (piece instanceof chess.pieces.Bishop)
+        if (this.game.getBoard().isBishop(piece))
             return 1;
-        if (piece instanceof chess.pieces.Rook)
+        if (this.game.getBoard().isRook(piece))
             return 2;
-        if (piece instanceof chess.pieces.Queen)
+        if (this.game.getBoard().isQueen(piece))
             return 4;
         return 0;
     }
@@ -235,10 +237,18 @@ public class YuvalBot {
 
     private int getPawnsValue() {
         int score = 0;
-        for (int col = 0; col < 8; col++) {
-            for (int row = 0; row < 8; row++) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
                 if (this.game.getBoard().isPawn(row * 8 + col)) {
-
+                    for (int rowOffset = -1; rowOffset <= 1; rowOffset += 2) {
+                        for (int colOffset = -1; colOffset <= 1; colOffset += 2) {
+                            int tempSquare = (row + rowOffset) * 8 + col + colOffset;
+                            if (Board.isValidSquare(tempSquare) && this.game.getBoard().isPawn(tempSquare)
+                                    && this.game.getBoard().isEqualColor(row * 8 + col, tempSquare)) {
+                                score += this.game.getBoard().getColor(tempSquare).getValue();
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -246,11 +256,12 @@ public class YuvalBot {
     }
 
     private int[] mgScore(int phase) {
-        int[] scores = new int[5];
-        scores[0] += getAllPieceValue() * 10;
+        int[] scores = new int[6];
+        scores[0] += getAllPieceValue() * 5;
         scores[1] += getAllPSTValue(phase);
         scores[2] += getNumMovesValue() * 2;
         scores[3] += getAllattakingPiecesWithDefendingPieces() * 7;
+        scores[4] += getPawnsValue() * 50;
 
         for (int i = 0; i < scores.length; i++) {
             scores[i] = (scores[i] * phase) / 24;
@@ -260,11 +271,12 @@ public class YuvalBot {
     }
 
     private int[] egScore(int phase) {
-        int[] scores = new int[5];
-        scores[0] += getAllPieceValue() * 10;
+        int[] scores = new int[6];
+        scores[0] += getAllPieceValue() * 5;
         scores[1] += getAllPSTValue(phase);
         scores[2] += getNumMovesValue() * 2;
-        scores[3] += getAllattakingPiecesWithDefendingPieces() * 10;
+        scores[3] += getAllattakingPiecesWithDefendingPieces() * 50;
+        scores[4] += getPawnsValue() * 5;
 
         for (int i = 0; i < scores.length; i++) {
             scores[i] = (scores[i] * (24 - phase)) / 24;

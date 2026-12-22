@@ -16,7 +16,7 @@ public class Main {
     // המספר הוא העומק: כמה מהלכים קדימה הבוט מסתכל.
     public Main() {
         this.game = new Game();
-        this.yuvalChessBot = new YuvalBot(game, 25);
+        this.yuvalChessBot = new YuvalBot(game, 25, 5);
         this.chessBot = new ChessBot(game, 5);
         DebugWindow.addLog("Setup complete");
 

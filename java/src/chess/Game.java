@@ -1,7 +1,6 @@
 package chess;
 
 import chess.pieces.King;
-import utils.DebugWindow;
 import utils.Utils;
 
 // מנהל המשחק: מחזיק את הלוח, זוכר תור מי, מבצע ומבטל מהלכים.

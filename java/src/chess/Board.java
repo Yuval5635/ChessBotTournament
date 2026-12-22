@@ -253,8 +253,16 @@ public class Board {
         return isOccupy(square) && getColor(square) == color;
     }
 
+    public boolean isEqualColor(int square1, int square2){
+        return isOccupy(square1) && isOccupy(square2) && getColor(square1) == getColor(square2);
+    }
+
     // מחזירה את המערך של 64 המשבצות
     public Piece[] getBoard() {
         return board;
+    }
+
+    public static boolean isValidSquare(int square) {
+        return square < 64 && square >= 0;
     }
 }
