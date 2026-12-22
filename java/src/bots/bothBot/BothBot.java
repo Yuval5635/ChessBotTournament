@@ -11,10 +11,12 @@ public class BothBot {
     private int bestScore;
     private int maxTime;
     private long startTime;
+    private BotConfig config;
 
-    public BothBot(Game game, int maxTime) {
+    public BothBot(Game game, int maxTime, BotConfig config) {
         this.game = game;
         this.maxTime = maxTime;
+        this.config = config;
     }
 
     public void turn() {
