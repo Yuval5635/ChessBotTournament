@@ -4,16 +4,11 @@ import chess.pieces.King;
 import utils.DebugWindow;
 import utils.Utils;
 
-// מנהל המשחק: מחזיק את הלוח, זוכר תור מי, מבצע ומבטל מהלכים.
-// אלה הכלים שהבוט משתמש בהם.
 public class Game {
 
-    // true כשתור הלבן, false כשתור השחור
     private boolean isWhiteTurn;
     private Board board;
 
-    // משחק חדש: הלבן מתחיל, לוח בעמדת הפתיחה.
-    // בנוסף נרשמות שתי פקודות שאפשר להקליד ב-Debug Console: undo 2 וגם reset.
     public Game() {
         this.isWhiteTurn = true;
         this.board = new Board();
@@ -33,19 +28,15 @@ public class Game {
         });
     }
 
-    // מחזירה את הלוח לעמדת הפתיחה ואת התור ללבן
     public void resetGame() {
         this.board.resetBoard();
         this.isWhiteTurn = true;
     }
 
-    // מי ניצח: 1 = הלבן, 1- = השחור, 0 = עוד אף אחד.
-    // ניצחון כאן הוא כשהמלך של הצד השני כבר לא על הלוח (נאכל). אין בדיקה של שח או מט.
     public Color playerWon() {
         boolean whiteKingAlive = false;
         boolean blackKingAlive = false;
 
-        // עוברים על כל הלוח ובודקים אילו מלכים עדיין עליו
         for (int i = 0; i < 64; i++) {
             if (this.board.isOccupy(i) && this.board.getSquare(i) instanceof King) {
                 if (this.board.getColor(i) == Color.WHITE)

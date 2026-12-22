@@ -4,15 +4,11 @@ import bots.kfirBot.ChessBot;
 import bots.yuvalBot.YuvalBot;
 import utils.DebugWindow;
 
-// נקודת הכניסה מצד Java. החלון של פייתון (Main.py) יוצר אחד כזה
-// וקורא ל-update() שוב ושוב. הקובץ רק מחבר בין השחקן, המשחק והבוט.
 public class Main {
     private Game game;
     YuvalBot yuvalChessBot;
     ChessBot chessBot;
 
-    // רץ פעם אחת בהתחלה: יוצר משחק, ויוצר בוט שמקבל את אותו משחק.
-    // המספר הוא העומק: כמה מהלכים קדימה הבוט מסתכל.
     public Main() {
         this.game = new Game();
         this.yuvalChessBot = new YuvalBot(game, 3);
@@ -20,15 +16,10 @@ public class Main {
         DebugWindow.addLog("Setup complete");
     }
 
-    // מחזירה את הלוח, כדי שפייתון יוכל לצייר אותו
     public Board getBoard() {
         return game.getBoard();
     }
 
-    // נקראת מפייתון 60 פעם בשנייה.
-    // אם תור הלבן והמשחק לא נגמר: בודקת אם השחקן הקליד מהלך ומבצעת אותו.
-    // אם תור השחור והמשחק לא נגמר: תור הבוט.
-    // אחרי שמישהו ניצח לא קורה כלום.
     public void update() {
         if(isWin()) {
             DebugWindow.addLog("Game Over!");
@@ -43,7 +34,6 @@ public class Main {
     
     }
 
-    // בודקת שהטקסט הוא שני מספרים עם רווח ביניהם, ושהמהלך חוקי
     public boolean isMoveValid(String moveStr) {
         if (moveStr == null || moveStr.trim().isEmpty()) {
             return false;
@@ -61,22 +51,18 @@ public class Main {
         }
     }
 
-    // בודקת אם מהלך חוקי (שואלת את המשחק)
     public boolean isMoveValid(int fromSquare, int toSquare) {
         return game.isMoveValid(fromSquare, toSquare);
     }
 
-    // מבצעת מהלך. מחזירה true אם המהלך ניצח את המשחק
     public boolean turn(int fromSquare, int toSquare) {
         return game.turn(new Move(fromSquare, toSquare));
     }
 
-    // האם עכשיו תור הלבן
     public boolean isWhiteTurn() {
         return game.isWhiteTurn();
     }
 
-    // האם מישהו כבר ניצח
     public boolean isWin() {
         return game.isFinished();
     }
