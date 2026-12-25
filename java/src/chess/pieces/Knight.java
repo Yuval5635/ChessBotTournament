@@ -4,31 +4,26 @@ import chess.Board;
 import chess.Color;
 import chess.Move;
 
-// פרש: קופץ שתי משבצות בכיוון אחד ואחת בכיוון השני
 public class Knight extends Piece {
 
-    public Knight(Color color, int square, Board board, char name) {
-        super(color, square, board, name);
+    public Knight(Color color, int square, Board board) {
+        super(color, square, board);
     }
 
-    // כל המהלכים האפשריים של הכלי. מסמנים true בכל משבצת שאפשר להגיע אליה,
-    // ובסוף הופכים את הסימונים למערך של מהלכים.
     @Override
     public Move[] getValidMoves() {
         boolean[] isMoves = new boolean[64];
 
-        // i = כמה שורות לזוז (2-, 1-, 1, 2). מספר העמודות משלים ל-3, לשני הצדדים
         for (int i = -2; i <= 2; i++) {
             if (i == 0)
                 continue;
             for (int j = -1; j < 2; j += 2) {
-                if (isValidMove(i, (3 - Math.abs(i)) * j)) {
+                if (isValidDestination(i, (3 - Math.abs(i)) * j)) {
                     isMoves[this.square + (i * 8) + ((3 - Math.abs(i)) * j)] = true;
                 }
             }
         }
 
-        // סופרים כמה משבצות סומנו, ובונים מהן את מערך המהלכים
         int numOfValidMoves = 0;
         for (boolean isMove : isMoves) {
             if (isMove)
@@ -48,7 +43,6 @@ public class Knight extends Piece {
         return validMoves;
     }
 
-    // כמו getValidMoves, אבל כולל גם משבצות שעומד בהן כלי מאותו צבע
     @Override
     public Move[] getMovesWithDeffence() {
         boolean[] isMoves = new boolean[64];
@@ -82,9 +76,8 @@ public class Knight extends Piece {
         return moves;
     }
 
-    // עותק של הכלי על לוח אחר
     @Override
     public Piece copy(Board newBoard) {
-        return new Knight(this.color, this.square, newBoard, this.name);
+        return new Knight(this.color, this.square, newBoard);
     }
 }

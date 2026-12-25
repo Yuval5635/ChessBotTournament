@@ -24,93 +24,85 @@ public class Board {
 
     // לוח חדש בעמדת הפתיחה. לבן במשבצות 0 עד 15, שחור ב-48 עד 63
     public Board() {
-        this.board = new Piece[] { new Rook(Color.WHITE, 0, this, 'R'), new Knight(Color.WHITE, 1, this, 'N'),
-                new Bishop(Color.WHITE, 2, this, 'B'),
-                new Queen(Color.WHITE, 3, this, 'Q'), new King(Color.WHITE, 4, this, 'K'),
-                new Bishop(Color.WHITE, 5, this, 'B'),
-                new Knight(Color.WHITE, 6, this, 'N'), new Rook(Color.WHITE, 7, this, 'R'),
-                new Pawn(Color.WHITE, 8, this, 'P'), new Pawn(Color.WHITE, 9, this, 'P'),
-                new Pawn(Color.WHITE, 10, this, 'P'),
-                new Pawn(Color.WHITE, 11, this, 'P'), new Pawn(Color.WHITE, 12, this, 'P'),
-                new Pawn(Color.WHITE, 13, this, 'P'),
-                new Pawn(Color.WHITE, 14, this, 'P'), new Pawn(Color.WHITE, 15, this, 'P'),
+        this.board = new Piece[] { new Rook(Color.WHITE, 0, this), new Knight(Color.WHITE, 1, this),
+                new Bishop(Color.WHITE, 2, this),
+                new Queen(Color.WHITE, 3, this), new King(Color.WHITE, 4, this),
+                new Bishop(Color.WHITE, 5, this),
+                new Knight(Color.WHITE, 6, this), new Rook(Color.WHITE, 7, this),
+                new Pawn(Color.WHITE, 8, this), new Pawn(Color.WHITE, 9, this),
+                new Pawn(Color.WHITE, 10, this),
+                new Pawn(Color.WHITE, 11, this), new Pawn(Color.WHITE, 12, this),
+                new Pawn(Color.WHITE, 13, this),
+                new Pawn(Color.WHITE, 14, this), new Pawn(Color.WHITE, 15, this),
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
-                new Pawn(Color.BLACK, 48, this, 'p'), new Pawn(Color.BLACK, 49, this, 'p'),
-                new Pawn(Color.BLACK, 50, this, 'p'),
-                new Pawn(Color.BLACK, 51, this, 'p'), new Pawn(Color.BLACK, 52, this, 'p'),
-                new Pawn(Color.BLACK, 53, this, 'p'),
-                new Pawn(Color.BLACK, 54, this, 'p'), new Pawn(Color.BLACK, 55, this, 'p'),
-                new Rook(Color.BLACK, 56, this, 'r'), new Knight(Color.BLACK, 57, this, 'n'),
-                new Bishop(Color.BLACK, 58, this, 'b'),
-                new Queen(Color.BLACK, 59, this, 'q'), new King(Color.BLACK, 60, this, 'k'),
-                new Bishop(Color.BLACK, 61, this, 'b'),
-                new Knight(Color.BLACK, 62, this, 'n'), new Rook(Color.BLACK, 63, this, 'r') };
+                new Pawn(Color.BLACK, 48, this), new Pawn(Color.BLACK, 49, this),
+                new Pawn(Color.BLACK, 50, this),
+                new Pawn(Color.BLACK, 51, this), new Pawn(Color.BLACK, 52, this),
+                new Pawn(Color.BLACK, 53, this),
+                new Pawn(Color.BLACK, 54, this), new Pawn(Color.BLACK, 55, this),
+                new Rook(Color.BLACK, 56, this), new Knight(Color.BLACK, 57, this),
+                new Bishop(Color.BLACK, 58, this),
+                new Queen(Color.BLACK, 59, this), new King(Color.BLACK, 60, this),
+                new Bishop(Color.BLACK, 61, this),
+                new Knight(Color.BLACK, 62, this), new Rook(Color.BLACK, 63, this) };
         moves = new ArrayList<Move>();
     }
 
     // מחזירה את כל הכלים לעמדת הפתיחה
     public void resetBoard() {
-        this.board = new Piece[] { new Rook(Color.WHITE, 0, this, 'R'), new Knight(Color.WHITE, 1, this, 'N'),
-                new Bishop(Color.WHITE, 2, this, 'B'),
-                new Queen(Color.WHITE, 3, this, 'Q'), new King(Color.WHITE, 4, this, 'K'),
-                new Bishop(Color.WHITE, 5, this, 'B'),
-                new Knight(Color.WHITE, 6, this, 'N'), new Rook(Color.WHITE, 7, this, 'R'),
-                new Pawn(Color.WHITE, 8, this, 'P'), new Pawn(Color.WHITE, 9, this, 'P'),
-                new Pawn(Color.WHITE, 10, this, 'P'),
-                new Pawn(Color.WHITE, 11, this, 'P'), new Pawn(Color.WHITE, 12, this, 'P'),
-                new Pawn(Color.WHITE, 13, this, 'P'),
-                new Pawn(Color.WHITE, 14, this, 'P'), new Pawn(Color.WHITE, 15, this, 'P'),
+        this.board = new Piece[] { new Rook(Color.WHITE, 0, this), new Knight(Color.WHITE, 1, this),
+                new Bishop(Color.WHITE, 2, this),
+                new Queen(Color.WHITE, 3, this), new King(Color.WHITE, 4, this),
+                new Bishop(Color.WHITE, 5, this),
+                new Knight(Color.WHITE, 6, this), new Rook(Color.WHITE, 7, this),
+                new Pawn(Color.WHITE, 8, this), new Pawn(Color.WHITE, 9, this),
+                new Pawn(Color.WHITE, 10, this),
+                new Pawn(Color.WHITE, 11, this), new Pawn(Color.WHITE, 12, this),
+                new Pawn(Color.WHITE, 13, this),
+                new Pawn(Color.WHITE, 14, this), new Pawn(Color.WHITE, 15, this),
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null,
-                new Pawn(Color.BLACK, 48, this, 'p'), new Pawn(Color.BLACK, 49, this, 'p'),
-                new Pawn(Color.BLACK, 50, this, 'p'),
-                new Pawn(Color.BLACK, 51, this, 'p'), new Pawn(Color.BLACK, 52, this, 'p'),
-                new Pawn(Color.BLACK, 53, this, 'p'),
-                new Pawn(Color.BLACK, 54, this, 'p'), new Pawn(Color.BLACK, 55, this, 'p'),
-                new Rook(Color.BLACK, 56, this, 'r'), new Knight(Color.BLACK, 57, this, 'n'),
-                new Bishop(Color.BLACK, 58, this, 'b'),
-                new Queen(Color.BLACK, 59, this, 'q'), new King(Color.BLACK, 60, this, 'k'),
-                new Bishop(Color.BLACK, 61, this, 'b'),
-                new Knight(Color.BLACK, 62, this, 'n'), new Rook(Color.BLACK, 63, this, 'r') };
+                new Pawn(Color.BLACK, 48, this), new Pawn(Color.BLACK, 49, this),
+                new Pawn(Color.BLACK, 50, this),
+                new Pawn(Color.BLACK, 51, this), new Pawn(Color.BLACK, 52, this),
+                new Pawn(Color.BLACK, 53, this),
+                new Pawn(Color.BLACK, 54, this), new Pawn(Color.BLACK, 55, this),
+                new Rook(Color.BLACK, 56, this), new Knight(Color.BLACK, 57, this),
+                new Bishop(Color.BLACK, 58, this),
+                new Queen(Color.BLACK, 59, this), new King(Color.BLACK, 60, this),
+                new Bishop(Color.BLACK, 61, this),
+                new Knight(Color.BLACK, 62, this), new Rook(Color.BLACK, 63, this) };
     }
 
-    // האם יש כלי במשבצת
     public boolean isOccupy(int square) {
         return getSquare(square) != null;
     }
 
-    // אותו דבר, לפי עמודה (x) ושורה (y)
     public boolean isOccupy(int x, int y) {
         return isOccupy(y * 8 + x);
     }
 
-    // הצבע של הכלי במשבצת (המשבצת צריכה להיות תפוסה)
     public Color getColor(int square) {
         return getSquare(square).getColor();
     }
 
-    // שמה כלי במשבצת (או null כדי לרוקן אותה)
     private void setSquare(int square, Piece piece) {
         this.board[square] = piece;
     }
 
-    // הכלי שבמשבצת, או null אם היא ריקה
     public Piece getSquare(int square) {
         return this.board[square];
     }
 
-    // אותו דבר, לפי עמודה (x) ושורה (y)
     public Piece getSquare(int x, int y) {
         return getSquare(y * 8 + x);
     }
 
-    // מבצעת מהלך: רושמת אותו ברשימת המהלכים, ואם הכלי יכול להגיע ליעד מזיזה אותו.
-    // מחזירה true אם המהלך בוצע.
     public boolean movePiece(Move move) {
         moves.add(move);
         Piece piece = getSquare(move.fromSquare());
@@ -126,8 +118,6 @@ public class Board {
         return false;
     }
 
-    // מבטלת את המהלך האחרון: מחזירה את הלוח לעמדת הפתיחה, מוחקת את המהלך האחרון מהרשימה,
-    // ומשחקת מחדש את כל המהלכים שנשארו.
     public void undoMove() {
         resetBoard();
         if(moves.isEmpty()){
@@ -140,25 +130,20 @@ public class Board {
         }
     }
 
-    // ההזזה עצמה: שמה את הכלי ביעד ומרוקנת את המשבצת שממנה יצא.
-    // כלי שהיה ביעד נדרס, וכך אוכלים.
     private void movePiece(Piece piece, int toSquare) {
-        // בודקים אם זו הצרחה לפני שהמלך זז, כי אחרי שהוא זז משבצת היעד כבר תפוסה
         boolean castling = piece instanceof King && ((King) piece).canCastle(toSquare);
         setSquare(toSquare, piece);
         setSquare(piece.getSquare(), null);
         piece.moveTo(toSquare);
-        // רגלי שהגיע לשורה האחרונה הופך למלכה
         if (piece instanceof Pawn) {
             if ((toSquare / 8 == 0 && piece.getColor() == Color.BLACK)
                     || (toSquare / 8 == 7 && piece.getColor() == Color.WHITE)) {
                 setSquare(toSquare,
-                        new Queen(piece.getColor(), toSquare, this, piece.getColor() == Color.WHITE ? 'Q' : 'q'));
+                        new Queen(piece.getColor(), toSquare, this));
             }
         }
-        // הצרחה: מזיזים גם את הצריח
+        
         if (castling) {
-            // המשבצת הראשונה בשורת הבית של המלך: 0 ללבן, 56 לשחור
             int row = piece.getColor() == Color.WHITE ? 0 : 56;
             if (toSquare == row + 2) {
                 movePiece(getSquare(row), row + 3);
@@ -168,8 +153,6 @@ public class Board {
         }
     }
 
-    // כל המהלכים האפשריים של צבע אחד.
-    // סורקת את הלוח ממשבצת 0 עד 63, ואוספת את המהלכים של כל כלי בצבע הזה לפי הסדר.
     public Move[] getAllMoves(Color color) {
         Move[] allMoves = new Move[4096];
         int index = 0;
@@ -193,21 +176,6 @@ public class Board {
         return allValidMoves;
     }
 
-    // מדפיסה את הלוח כטקסט
-    public void printBoard() {
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                System.out.print("" + ((getSquare(col, row) == null) ? " " : (getSquare(col, row).getName())));
-                if (col < 7)
-                    System.out.print("|");
-            }
-            System.out.println();
-            if (row < 7)
-                System.out.println("-+-+-+-+-+-+-+-");
-        }
-    }
-
-    // מחזירה את המערך של 64 המשבצות
     public Piece[] getBoard() {
         return board;
     }

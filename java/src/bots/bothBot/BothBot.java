@@ -20,7 +20,7 @@ public class BothBot {
     }
 
     /** 
-     * Make the bot move on the board
+     * Make the bot move on the board.
      * @since v0.1
      */
     public void turn() {
@@ -73,11 +73,11 @@ public class BothBot {
     }
 
     /** 
-     * Does the Minimax algorithm
-     * @param depth - how deep does this check
-     * @param alpha - the number to cut the search a bit
-     * @param beta - the number to cut the search a bit
-     * @return The evaluating of the board if both players play the best moves
+     * Does the Minimax algorithm.
+     * @param depth - how deep does this check.
+     * @param alpha - the number to cut the search a bit.
+     * @param beta - the number to cut the search a bit.
+     * @return The evaluating of the board if both players play the best moves.
      * @since v0.1
      */
     public int miniMax(int depth, int alpha, int beta) {
@@ -138,8 +138,8 @@ public class BothBot {
     }
 
     /** 
-     * Evaluate the current board
-     * @return The evaluating of the board 
+     * Evaluate the current board.
+     * @return The evaluating of the board.
      * @since v0.1
      */
     private int evaluateBoard() {
