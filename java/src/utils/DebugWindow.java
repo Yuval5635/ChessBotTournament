@@ -55,10 +55,22 @@ public class DebugWindow {
         frame.setVisible(true);
     }
 
+    /**
+     * Adds an InputListener to listen to the console.
+     * 
+     * @param listener - the InputListener to listen.
+     * @since v0.1
+     */
     public static void addInputListener(InputListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Print a message to the log and console.
+     * 
+     * @param message - the message to print.
+     * @since v0.1
+     */
     public static void addLog(String message) {
 
         saveLogToFile(message);
@@ -87,31 +99,42 @@ public class DebugWindow {
         });
     }
 
+    /**
+     * Removes all the InputListeners from listening.
+     * 
+     * @since v0.1
+     */
     public static void clearInputs() {
         inputQueue.clear();
     }
 
+    /**
+     * Get the first input entered by the user (removes it after).
+     * 
+     * @return the first input.
+     * @since v0.1
+     */
     public static String getInput() {
         return inputQueue.poll();
     }
 
+    /**
+     * Get the first input entered by the user (removes it after). 
+     * Prints a message and then gets the first input in the queue.
+     * @param prompt - the prompt to send the user.
+     * @return The last input in the inputs backlog.
+     * @since v0.1
+     */
     public static String getInput(String prompt) {
         addLog(prompt);
-        clearInputs();
-        while (true) {
-            String input = getInput();
-            if (input != null) {
-                return input;
-            }
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return null;
-            }
-        }
+        return getInput();
     }
 
+    /**
+     * Clear the inputs backlog and waiting for an input.
+     * @return The prompt the user wrote.
+     * @since v0.1
+     */
     public static String waitForInput() {
         clearInputs();
         try {
@@ -122,6 +145,13 @@ public class DebugWindow {
         }
     }
 
+    /**
+     * Clear the inputs backlog and waiting for an input.
+     * Prints a message and then gets the first input in the queue.
+     * @param prompt - the prompt to send the user.
+     * @return The prompt the user wrote
+     * @since v0.1
+     */
     public static String waitForInput(String prompt) {
         addLog(prompt);
         clearInputs();
@@ -133,12 +163,22 @@ public class DebugWindow {
         }
     }
 
+    /**
+     * Updating all the liseners.
+     * @param input - the value each lisener gets.
+     * @since v0.1
+     */
     private static void updateListeners(String input) {
         for (InputListener listener : listeners) {
             listener.onInput(input);
         }
     }
 
+    /**
+     * Adding to the log file.
+     * @param message - the message to add to the log file.
+     * @since v0.1
+     */
     private static void saveLogToFile(String message) {
         try (PrintWriter writer = new PrintWriter(new FileWriter("debug.log", true))) {
 
@@ -149,6 +189,10 @@ public class DebugWindow {
         }
     }
 
+    /**
+     * Clears the log file.
+     * @since v0.1
+     */
     private static void clearLogFile() {
         try (@SuppressWarnings("unused")
         PrintWriter writer = new PrintWriter("debug.log")) {
