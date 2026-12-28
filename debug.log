@@ -1,4 +1,28 @@
 Game started
 Setup complete
-Player moved: 11 to 27
-Best Move:From Square: 51 To Square: 35Best Score:100Depth:4 Time:2.239s
+Player moved: 12 to 28
+Best Move:From Square: 50 To Square: 34Best Score:0Depth:4 Time:50.589s
+Player moved: 6 to 21
+Best Move:From Square: 51 To Square: 35Best Score:0Depth:4 Time:39.793s
+Player moved: 1 to 18
+Best Move:From Square: 35 To Square: 27Best Score:0Depth:2 Time:0.743s
+Player moved: 18 to 35
+Best Move:From Square: 52 To Square: 44Best Score:20Depth:2 Time:1.919s
+Player moved: 35 to 29
+Best Move:From Square: 53 To Square: 37Best Score:20Depth:2 Time:1.663s
+Player moved: 28 to 37
+Best Move:From Square: 44 To Square: 37Best Score:20Depth:2 Time:2.806s
+Player moved: 5 to 26
+Best Move:From Square: 57 To Square: 42Best Score:20Depth:2 Time:1.145s
+Player moved: 11 to 19
+Best Move:From Square: 59 To Square: 43Best Score:20Depth:2 Time:10.62s
+Player moved: 4 to 6
+Best Move:From Square: 43 To Square: 45Best Score:20Depth:2 Time:43.575s
+Player moved: 29 to 35
+Best Move:From Square: 45 To Square: 43Best Score:0Depth:2 Time:23.756s
+Player moved: 2 to 29
+Best Move:From Square: 42 To Square: 36Best Score:-320Depth:2 Time:21.205s
+Player moved: 29 to 36
+Best Move:From Square: 43 To Square: 42Best Score:-800Depth:2 Time:3.874s
+Player moved: 35 to 50
+Best Move:From Square: 60 To Square: 52Best Score:-780Depth:2 Time:6.964s

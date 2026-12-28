@@ -27,7 +27,7 @@ public class ChessBot {
      long start;
     public Move findBestMove() {
         start = System.currentTimeMillis();
-        long limit = 30000; // 30 שניות 
+        long limit = 15000; // 30 שניות 
         Move bestMove = null;
         // מתחילים מהמספר הכי נמוך שקיים, כדי שכל ציון אמיתי יהיה גבוה ממנו
 
@@ -56,7 +56,7 @@ public class ChessBot {
         } 
         long lastDepthTime = System.currentTimeMillis() - depthStart;
         long used = System.currentTimeMillis() - start;
-        if (used + lastDepthTime * 12 > limit)
+        if (used + lastDepthTime * 20 > limit)
             break;
 
     }
@@ -75,6 +75,40 @@ public class ChessBot {
         this.game.turn(bestMove);
     }
     
+int Quiesce( int alpha, int beta ) {
+    // מלך נאכל: אותו ציון כמו ב-miniMax
+    if (this.game.playerWon() != Color.NONE)
+        return 1000000 * (this.game.playerWon() == Color.WHITE ? 1 : -1) * (this.game.isWhiteTurn() ? 1 : -1);
+
+    int static_eval = evaluateBoard();
+
+    // Stand Pat
+    int best_value = static_eval;
+    if( best_value >= beta )
+        return best_value;
+    if( best_value > alpha )
+        alpha = best_value;
+
+    Move[] moves = this.game.getAllMoves();
+    for( Move move : moves ) {
+        // רק אכילות: אם משבצת היעד ריקה, זה לא אכילה ומדלגים
+        if (!this.game.getBoard().isOccupy(move.toSquare()))
+            continue;
+
+        this.game.turn(move);
+        int score = -Quiesce( -beta, -alpha );
+        this.game.undoTurn();
+
+        if( score >= beta )
+            return score;
+        if( score > best_value )
+            best_value = score;
+        if( score > alpha )
+            alpha = score;
+    }
+
+    return best_value;
+}
 
 
     // ===== חלק 2: הסתכלות קדימה =====
@@ -88,7 +122,7 @@ public class ChessBot {
             return 1000000 * (this.game.playerWon() == Color.WHITE ? 1 : -1)  * (this.game.isWhiteTurn() ? 1 : -1);
         } else if (depth == 0) {
             // נגמר העומק: מפסיקים לדמיין ונותנים ציון ללוח
-            return evaluateBoard();
+            return Quiesce(alpha, beta);
         }
 
         int bestScore = Integer.MIN_VALUE;
