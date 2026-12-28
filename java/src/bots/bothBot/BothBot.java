@@ -127,5 +127,6 @@ public class BothBot {
 
     private int evaluateBoard() {
         return 0;
+        uyyftug
     }
 }
