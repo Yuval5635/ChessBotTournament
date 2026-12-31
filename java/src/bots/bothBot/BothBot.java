@@ -3,6 +3,7 @@ package bots.bothBot;
 import chess.Game;
 import chess.Move;
 import utils.DebugWindow;
+import utils.Pair;
 import utils.Utils;
 
 public class BothBot {
@@ -95,6 +96,19 @@ public class BothBot {
 
         int bestScore = isWhite ? Integer.MIN_VALUE : Integer.MAX_VALUE;
         Move[] moves = this.game.getAllMoves();
+
+        Pair<Move, Integer>[] movesWithOrder = new Pair[moves.length];
+
+        for (int i = 0; i < moves.length; i++){
+            this.game.turn(moves[i]);
+            int value = evaluateBoard();
+            for(int j = 0; j < i - 1; j++){
+                if (value > movesWithOrder[j].second()){
+                    
+                }
+            }
+            this.game.undoTurn();
+        }
 
         for (Move move : moves) {
             this.game.turn(move);
